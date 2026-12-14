@@ -1,0 +1,19 @@
+#!/bin/bash
+IFS=$'\n'
+
+git pull
+
+if [ ! -f 'README.md' ];then
+  echo "Arquivo README.md nao encontado."
+  exit
+fi
+
+if [ -n "$(git ls-files --others --exclude-standard)" ];then
+  for f in $(git ls-files --others --exclude-standard);do
+    git add $f
+  done
+fi
+
+git commit -a -m "$(cat README.md|head -n 1)"
+git push
+
